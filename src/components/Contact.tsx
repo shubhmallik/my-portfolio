@@ -13,7 +13,7 @@ export default function Contact() {
     const data = new FormData(form);
 
     try {
-      const response = await fetch("https://formspree.io/f/your_form_endpoint_here", {
+      const response = await fetch(process.env.NEXT_PUBLIC_FORMSPREE_ENDPOINT as string, {
         method: "POST",
         body: data,
         headers: {
@@ -48,10 +48,10 @@ export default function Contact() {
             <div className="grid md:grid-cols-2 gap-6">
               <div className="space-y-2">
                 <label htmlFor="name" className="text-sm font-medium text-slate-300">Name</label>
-                <input 
-                  type="text" 
-                  name="name" 
-                  id="name" 
+                <input
+                  type="text"
+                  name="name"
+                  id="name"
                   required
                   className="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-3 text-slate-200 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-colors"
                   placeholder="John Doe"
@@ -59,10 +59,10 @@ export default function Contact() {
               </div>
               <div className="space-y-2">
                 <label htmlFor="email" className="text-sm font-medium text-slate-300">Email</label>
-                <input 
-                  type="email" 
-                  name="email" 
-                  id="email" 
+                <input
+                  type="email"
+                  name="email"
+                  id="email"
                   required
                   className="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-3 text-slate-200 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-colors"
                   placeholder="john@example.com"
@@ -72,9 +72,9 @@ export default function Contact() {
 
             <div className="space-y-2">
               <label htmlFor="message" className="text-sm font-medium text-slate-300">Message</label>
-              <textarea 
-                name="message" 
-                id="message" 
+              <textarea
+                name="message"
+                id="message"
                 required
                 rows={5}
                 className="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-3 text-slate-200 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-colors resize-none"
@@ -82,8 +82,8 @@ export default function Contact() {
               ></textarea>
             </div>
 
-            <button 
-              type="submit" 
+            <button
+              type="submit"
               disabled={status === "submitting"}
               className="bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold px-8 py-3 rounded-lg transition-colors flex items-center justify-center space-x-2 disabled:opacity-70 disabled:cursor-not-allowed"
             >
