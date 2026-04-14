@@ -2,6 +2,7 @@
 
 @theme inline {
   --font-sans: var(--font-inter);
+  --font-hand: var(--font-caveat);
   --color-accent: #0D9488;
   --color-accent-hover: #0F766E;
   --color-base: #0A0A0A;
@@ -10,17 +11,56 @@
 }
 
 @layer base {
-  ::-webkit-scrollbar {
-    width: 8px;
+  body {
+    @apply antialiased md:cursor-none;
+    overflow-x: clip; /* clip (not hidden) — safe for sticky children */
   }
-  ::-webkit-scrollbar-track {
-    background: #0f172a;
+  
+  /* Make sure all interactive elements hide default cursor too on desktop so CustomCursor rules */
+  @media (pointer: fine) {
+    a, button, input, textarea, select, [role="button"], label {
+      cursor: none !important;
+    }
   }
-  ::-webkit-scrollbar-thumb {
-    background: #334155;
-    border-radius: 4px;
+}
+
+@layer utilities {
+  .dotted-bg {
+    background-image: radial-gradient(#27272A 1px, transparent 1px);
+    background-size: 30px 30px;
   }
-  ::-webkit-scrollbar-thumb:hover {
-    background: #475569;
+  
+  /* Postage stamp perforated edge */
+  /* Each mask layer covers the full card opaque, except at notch positions */
+  .stamp-mask {
+    border-radius: 2px;
+    -webkit-mask:
+      /* solid interior fill so the card body is always visible */
+      linear-gradient(#000 0 0) center / calc(100% - 0px) calc(100% - 24px) no-repeat,
+      linear-gradient(#000 0 0) center / calc(100% - 24px) calc(100% - 0px) no-repeat,
+      /* Top edge: notches cut into the top strip */
+      radial-gradient(circle at 50% 100%, transparent 11px, #000 12px) top / 28px 13px repeat-x,
+      /* Bottom edge: notches cut into the bottom strip */
+      radial-gradient(circle at 50% 0%, transparent 11px, #000 12px) bottom / 28px 13px repeat-x,
+      /* Left edge: notches cut into the left strip */
+      radial-gradient(circle at 100% 50%, transparent 11px, #000 12px) left / 13px 28px repeat-y,
+      /* Right edge: notches cut into the right strip */
+      radial-gradient(circle at 0% 50%, transparent 11px, #000 12px) right / 13px 28px repeat-y;
+    mask:
+      linear-gradient(#000 0 0) center / calc(100% - 0px) calc(100% - 24px) no-repeat,
+      linear-gradient(#000 0 0) center / calc(100% - 24px) calc(100% - 0px) no-repeat,
+      radial-gradient(circle at 50% 100%, transparent 11px, #000 12px) top / 28px 13px repeat-x,
+      radial-gradient(circle at 50% 0%, transparent 11px, #000 12px) bottom / 28px 13px repeat-x,
+      radial-gradient(circle at 100% 50%, transparent 11px, #000 12px) left / 13px 28px repeat-y,
+      radial-gradient(circle at 0% 50%, transparent 11px, #000 12px) right / 13px 28px repeat-y;
+  }
+  
+  .animation-marquee {
+    animation: marquee 30s linear infinite;
+  }
+  
+  @keyframes marquee {
+    0% { transform: translateX(0%); }
+    100% { transform: translateX(-50%); }
   }
 }

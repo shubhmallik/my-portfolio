@@ -1,69 +1,78 @@
-import { Code2, Database, Layout, Server } from "lucide-react";
-
-const skills = [
-  {
-    category: "Backend",
-    icon: <Server className="w-5 h-5 text-accent" />,
-    technologies: ["Node.js", "Express", "NestJS", "Python", "Java", "C++"]
-  },
-  {
-    category: "Database",
-    icon: <Database className="w-5 h-5 text-accent" />,
-    technologies: ["PostgreSQL", "MongoDB", "Redis", "Prisma ORM"]
-  },
-  {
-    category: "Frontend",
-    icon: <Layout className="w-5 h-5 text-accent" />,
-    technologies: ["React.js", "Next.js", "Tailwind CSS"]
-  },
-  {
-    category: "DevOps & Tools",
-    icon: <Code2 className="w-5 h-5 text-accent" />,
-    technologies: ["Docker", "AWS", "Git", "GitHub Actions", "REST/WebSocket"]
-  }
-];
+"use client";
+import Polaroid from "./Polaroid";
 
 export default function About() {
   return (
-    <section id="about" className="py-20 bg-base">
-      <div className="max-w-4xl w-full mx-auto px-6">
-        <h2 className="text-3xl font-bold mb-12 flex items-center text-text">
-          <span className="text-accent mr-3">/</span> About Me
-        </h2>
-        
-        <div className="grid md:grid-cols-2 gap-12">
-          <div className="space-y-6 text-text/80 leading-relaxed">
-            <p>
-              I have a strong foundation in computer science, currently pursuing my <strong>Master of Computer Applications (MCA)</strong> at IIT Patna & IIIT Ranchi alongside my professional commitments.
-            </p>
-            <p>
-              Previously, I co-founded <strong>Syskool.com</strong>, an EdTech platform where I managed full-cycle product development, scaling our user base to over 4.5M followers across social channels.
-            </p>
-            <p>
-              I thrive on building secure REST APIs, real-time systems, and working with modern tools like RAG and LangChain for AI-driven applications.
-            </p>
+    <section id="about" className="w-full bg-base py-32 px-6">
+      <div className="max-w-[1200px] mx-auto">
+
+        {/* Section label */}
+        <p className="font-mono text-xs text-gray-600 tracking-widest uppercase mb-16">
+          — About Me
+        </p>
+
+        {/*
+          3-column grid on large screens:
+          [LEFT POLAROID]  [MAIN TEXT]  [RIGHT POLAROID]
+          On mobile/tablet: only the text column is shown and polaroids collapse.
+        */}
+        <div className="grid grid-cols-1 lg:grid-cols-[280px_1fr_280px] gap-12 items-start">
+
+          {/* ── Left Polaroid ─────────────────────────────────── */}
+          <div className="hidden lg:flex justify-center pt-10">
+            <Polaroid text="IIT Patna Days" imageSrc="/me/iit.jpg" rotate={-6} cursorText="me at IIT" />
           </div>
-          
-          <div className="grid sm:grid-cols-2 gap-4">
-            {skills.map((skillGroup, idx) => (
-              <div key={idx} className="bg-surface border border-surface/50 p-5 rounded-xl">
-                <div className="flex items-center space-x-3 mb-4">
-                  {skillGroup.icon}
-                  <h3 className="font-medium text-text">{skillGroup.category}</h3>
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  {skillGroup.technologies.map((tech) => (
-                    <span 
-                      key={tech} 
-                      className="text-xs font-medium bg-surface text-text/90 px-2 py-1 border border-surface/80 rounded"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            ))}
+
+          {/* ── Main Text ─────────────────────────────────────── */}
+          <div className="space-y-8">
+            <h2 className="text-4xl md:text-5xl font-hand text-yellow-400 leading-relaxed">
+              Hi, I'm Kumar Shubham —{" "}
+              <span className="text-white">Co-Founder &amp; Sr. Backend Engineer</span>{" "}
+              based in 📍 Patna, India.
+            </h2>
+
+            <p className="text-lg text-gray-400 leading-relaxed">
+              I'm a backend-focused engineer pursuing my{" "}
+              <span className="font-hand italic text-gray-200 text-xl">MCA from IIT Patna &amp; IIIT Ranchi</span>{" "}
+              (CGPA 9.55), while shipping production-grade systems professionally.
+            </p>
+
+            <p className="text-lg text-gray-400 leading-relaxed">
+              I co-founded{" "}
+              <span className="text-green-400 font-semibold">Syskool.com</span> — an EdTech platform
+              that scaled to <span className="text-white font-semibold">4.5M+ followers</span> across
+              social channels. I've since worked on influencer platforms, AI security engines, and
+              no-code site builders.
+            </p>
+
+            <p className="text-lg text-gray-400 leading-relaxed">
+              My core stack is{" "}
+              <span className="font-hand italic text-gray-200 text-xl">Node.js · PostgreSQL · Redis · Docker · AWS</span>
+              , with growing work in{" "}
+              <span className="font-hand italic text-gray-200 text-xl">RAG · LangChain · OpenAI</span>.
+            </p>
+
+            {/* Skills chips */}
+            <div className="flex flex-wrap gap-3 pt-4">
+              {[
+                "Node.js", "TypeScript", "PostgreSQL", "Prisma", "Redis",
+                "Docker", "AWS", "Next.js", "LangChain", "WebSocket"
+              ].map((skill) => (
+                <span
+                  key={skill}
+                  className="px-4 py-1.5 text-sm bg-surface border border-gray-700 text-gray-300 rounded-full font-mono"
+                >
+                  {skill}
+                </span>
+              ))}
+            </div>
           </div>
+
+          {/* ── Right Polaroid ────────────────────────────────── */}
+          <div className="hidden lg:flex justify-center pt-24">
+            <Polaroid text="Building things" imageSrc="/me/working.jpg" rotate={7} cursorText="me working" />
+          </div>
+
         </div>
       </div>
     </section>
