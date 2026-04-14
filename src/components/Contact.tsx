@@ -13,7 +13,15 @@ export default function Contact() {
     const data = new FormData(form);
 
     try {
-      const response = await fetch(process.env.NEXT_PUBLIC_FORMSPREE_ENDPOINT as string, {
+      const endpoint = process.env.NEXT_PUBLIC_FORMSPREE_ENDPOINT;
+      
+      if (!endpoint) {
+        console.error("Formspree endpoint is not defined in environment variables.");
+        setStatus("error");
+        return;
+      }
+
+      const response = await fetch(endpoint, {
         method: "POST",
         body: data,
         headers: {
@@ -33,51 +41,51 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="py-20">
+    <section id="contact" className="py-20 bg-base">
       <div className="max-w-4xl w-full mx-auto px-6">
-        <h2 className="text-3xl font-bold mb-12 flex items-center">
-          <span className="text-cyan-400 mr-3">/</span> Contact Me
+        <h2 className="text-3xl font-bold mb-12 flex items-center text-text">
+          <span className="text-accent mr-3">/</span> Contact Me
         </h2>
 
-        <div className="bg-slate-900 border border-slate-800 rounded-2xl p-8">
-          <p className="text-slate-400 mb-8 max-w-xl">
+        <div className="bg-surface border border-surface/50 rounded-2xl p-8">
+          <p className="text-text/80 mb-8 max-w-xl">
             I&apos;m currently available for full-time internships or interesting freelance projects. Whether you have a question or just want to say hi, I&apos;ll try my best to get back to you!
           </p>
 
           <form onSubmit={handleSubmit} className="space-y-6 max-w-2xl">
             <div className="grid md:grid-cols-2 gap-6">
               <div className="space-y-2">
-                <label htmlFor="name" className="text-sm font-medium text-slate-300">Name</label>
+                <label htmlFor="name" className="text-sm font-medium text-text/90">Name</label>
                 <input
                   type="text"
                   name="name"
                   id="name"
                   required
-                  className="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-3 text-slate-200 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-colors"
+                  className="w-full bg-base border border-surface/80 rounded-lg px-4 py-3 text-text focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-colors"
                   placeholder="John Doe"
                 />
               </div>
               <div className="space-y-2">
-                <label htmlFor="email" className="text-sm font-medium text-slate-300">Email</label>
+                <label htmlFor="email" className="text-sm font-medium text-text/90">Email</label>
                 <input
                   type="email"
                   name="email"
                   id="email"
                   required
-                  className="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-3 text-slate-200 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-colors"
+                  className="w-full bg-base border border-surface/80 rounded-lg px-4 py-3 text-text focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-colors"
                   placeholder="john@example.com"
                 />
               </div>
             </div>
 
             <div className="space-y-2">
-              <label htmlFor="message" className="text-sm font-medium text-slate-300">Message</label>
+              <label htmlFor="message" className="text-sm font-medium text-text/90">Message</label>
               <textarea
                 name="message"
                 id="message"
                 required
                 rows={5}
-                className="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-3 text-slate-200 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-colors resize-none"
+                className="w-full bg-base border border-surface/80 rounded-lg px-4 py-3 text-text focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-colors resize-none"
                 placeholder="Hello Shubham..."
               ></textarea>
             </div>
@@ -85,7 +93,7 @@ export default function Contact() {
             <button
               type="submit"
               disabled={status === "submitting"}
-              className="bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold px-8 py-3 rounded-lg transition-colors flex items-center justify-center space-x-2 disabled:opacity-70 disabled:cursor-not-allowed"
+              className="bg-accent hover:bg-accent-hover text-base font-semibold px-8 py-3 rounded-lg transition-all duration-300 flex items-center justify-center space-x-2 disabled:opacity-70 disabled:cursor-not-allowed hover:shadow-[0_0_20px_rgba(13,148,136,0.6)] hover:-translate-y-0.5"
             >
               <span>{status === "submitting" ? "Sending..." : "Send Message"}</span>
               {status !== "submitting" && <Send className="w-4 h-4" />}

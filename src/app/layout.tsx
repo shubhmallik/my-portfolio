@@ -10,6 +10,9 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: "Kumar Shubham | Portfolio",
   description: "Passionate Full Stack Developer & Maker based in Patna, India.",
+  icons: {
+    icon: "/favicon.svg",
+  },
 };
 
 export default function RootLayout({
@@ -22,7 +25,7 @@ export default function RootLayout({
       lang="en"
       className={`${inter.variable} h-full antialiased scroll-smooth`}
     >
-      <body className="min-h-full flex flex-col bg-slate-950 text-slate-300 font-sans selection:bg-cyan-900 selection:text-cyan-50">
+      <body className="min-h-full flex flex-col bg-base text-text font-sans selection:bg-accent/30 selection:text-white">
         {children}
       </body>
     </html>
